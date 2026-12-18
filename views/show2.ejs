@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Registros</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th:last-child, td:last-child {
+            min-width: 150px;
+            white-space: nowrap;
+        }
+
+        a {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Registros</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Data Nascimento</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% crud.forEach(function(details) { %>
+                <tr>
+                    <td><%= details.nome %></td>
+                    <td><%= details.dataNasc %></td>
+                    <td><%= details.email %></td>
+                    <td><%= details.telefone %></td>
+                    <td>
+                        <a href="/edit/<%= details._id %>">Editar</a>
+                        <a href="/delete/<%= details._id %>">Deletar</a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <p><a href="/index">Novo</a></p>
+</body>
+</html>
