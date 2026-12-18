@@ -1,26 +1,34 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Registro</title>
+</head>
+<body>
 
-    <head>
-        <meta charset="UTF-8">
-        <title>Meu editar</title>
-    </head>
+    <h2>Editar Registro</h2>
 
-    <body>
-        <h2>Editar Registro</h2>
-        <% crud.forEach(function(details) { %>
-            <form action="/edit/<%= details._id %>" method="POST">
-                <input type="text" value="<%= details.nome %>" name="nome">
-                <input type="date" value="<%= details.dataNasc %>" name="dataNasc">
-                <input type="email" value="<%= details.email %>" name="email">
-                <input type="text" value="<%= details.telefone %>" name="telefone">
-                <br/>
-                <button>
-                    <a href="/show">Todos</a>
-                </button>
-                <button type="submit">Editar</button>
-            </form>
-        <% }) %>
-    </body>
+    <% crud.forEach(function(details) { %>
 
+        <form action="/edit/<%= details._id %>" method="POST">
+
+            <input type="text" name="nome" value="<%= details.nome %>" required>
+
+            <input type="date" name="dataNasc" value="<%= details.dataNasc %>" required>
+
+            <input type="email" name="email" value="<%= details.email %>" required>
+
+            <input type="text" name="telefone" value="<%= details.telefone %>" required>
+
+            <button type="submit">Salvar Alterações</button>
+
+        </form>
+
+    <% }) %>
+
+    <p><a href="/show">Voltar para os registros</a></p>
+
+</body>
 </html>
