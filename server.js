@@ -14,18 +14,15 @@ let collection
 api.set('view engine', 'ejs')
 api.use(express.urlencoded({ extended: true }))
 
-// Exibe o formulário de cadastro
 api.get('/index', (req, res) => {
     res.render('index2.ejs')
 })
 
-// Lista os registros cadastrados
 api.get('/show', async (req, res) => {
     const crud = await collection.find().toArray()
     res.render('show2.ejs', { crud })
 })
 
-// Cadastra um novo registro
 api.post('/show', async (req, res) => {
     await collection.insertOne({
         nome: req.body.nome,
@@ -37,7 +34,6 @@ api.post('/show', async (req, res) => {
     res.redirect('/show')
 })
 
-// Exibe o formulário de edição
 api.get('/edit/:id', async (req, res) => {
     const crud = await collection.find({
         _id: new ObjectId(req.params.id)
@@ -46,7 +42,6 @@ api.get('/edit/:id', async (req, res) => {
     res.render('edit2.ejs', { crud })
 })
 
-// Atualiza um registro
 api.post('/edit/:id', async (req, res) => {
     await collection.updateOne(
         { _id: new ObjectId(req.params.id) },
@@ -63,7 +58,6 @@ api.post('/edit/:id', async (req, res) => {
     res.redirect('/show')
 })
 
-// Exclui um registro
 api.get('/delete/:id', async (req, res) => {
     await collection.deleteOne({
         _id: new ObjectId(req.params.id)
@@ -72,7 +66,6 @@ api.get('/delete/:id', async (req, res) => {
     res.redirect('/show')
 })
 
-// Conecta ao banco de dados e inicia o servidor
 async function iniciar() {
     await client.connect()
 
